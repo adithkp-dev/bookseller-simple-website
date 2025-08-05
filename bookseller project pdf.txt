@@ -1,0 +1,96 @@
+Project: Book Seller
+####################
+You are an e-com book seller. Your simple starting page shows
+the list of authors. Buyers can select the author. The application will 
+list all the books by the author with the price. Once they click order, you 
+have to show a Thank You message. (Note: we don't want to go to other processes
+such as payments, shopping cart etc..). You need to use an Aurora DB to store all  
+the book lists and access it from application. 
+
+ref: https://www3.ntu.edu.sg/home/ehchua/programming/java/JSPByExample.html
+
+Task 1: get the code ready
+
+Task 2: Create Elastic Beanstalk Application
+
+
+Task 3: Setup the DB instance
+
+
+Task 4: Create & Update table in the DB 
+if you are using EC2, then you have to install mySQL : 
+   sudo apt update -y
+   sudo apt install mysql-client-core-8.0
+
+please do like this
+
+CREATE DATABASE ebdb; 
+ Show databases;
+ Use ebdb; 
+ Create a new table in 'ebdb' with following commands
+   create table if not exists books (
+   book_id INT auto_increment,
+   title VARCHAR(250) NOT NULL,
+   author VARCHAR(50),
+   Price FLOAT,
+   Qty INT,
+   PRIMARY KEY (book_id))
+   ENGINE = InnoDB;
+
+ show tables;
+
+ Insert a few rows as below
+    INSERT INTO books VALUES (1100, 'Chamber of Secrets', 'Rowling', 11.11, 4);
+    INSERT INTO books VALUES (1103, 'Philosophers Stone', 'Rowling', 10.90, 8);
+    INSERT INTO books VALUES (1105, 'War and Peace', 'Tolstoy', 22.22, 2);
+    INSERT INTO books VALUES (1107, 'Romeo and Juliet', 'Shakespear', 33.33, 5);
+    INSERT INTO books VALUES (1109, 'Othallo', 'Shakespear', 13.99, 7);
+    INSERT INTO books VALUES (1109, 'KingLear', 'Shakespear', 10.79, 3);
+    INSERT INTO books VALUES (1111, 'Death on the Nile', 'Agatha', 44.4, 15);
+    INSERT INTO books VALUES (1113, 'ABC Murders', 'Agatha', 39.4, 11);
+    INSERT INTO books VALUES (1115, 'Anna Kareneena', 'Tolstoy', 55.55, 23);
+
+ List the entries in the table 
+    SELECT * FROM books;
+
++---------+--------------------+------------+-------+------+
+| book_id | title              | author     | Price | Qty  |
++---------+--------------------+------------+-------+------+
+|    1100 | Chamber of Secrets | Rowling    | 11.11 |    4 |
+|    1103 | Philosophers Stone | Rowling    |  10.9 |    8 |
+|    1105 | War and Peace      | Tolstoy    | 22.22 |    2 |
+|    1107 | Romeo and Juliet   | Shakespear | 33.33 |    5 |
+|    1109 | Othallo            | Shakespear | 13.99 |    7 |
+|    1111 | Death on the Nile  | Agatha     |  44.4 |   15 |
+|    1113 | ABC Murders        | Agatha     |  39.4 |   11 |
+|    1115 | Anna Kareneena     | Tolstoy    | 55.55 |   23 |
++---------+--------------------+------------+-------+------+
+8 rows in set (0.00 sec)
+
+
+
+
+
+Task 5: EBS to RDS connection
+
+to establish the connection between the Beanstalk application and the DB instance. 
+Go to Beanstalk. Click on 'environment' on the left side menu. Click on the environment name to
+open it. Open 'configuration' menu on the left.
+
+Select category 'software'. click on edit. 
+Under 'Environment Properties', Add below parameters in the text boxes.
+
+RDS_USERNAME: 
+RDS_PASSWORD: 
+RDS_PORT: 3306
+RDS_HOSTNAME: add endpoint from connectivity & Security (of writer instance)
+          
+RDS_DB_NAME: 
+
+Click 'Apply'.
+
+ Task 6: Access your page
+
+
+
+
